@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smartkrishi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+background:linear-gradient(135deg,#39cca0,#0f766e,#065f46);
+color:white;
+overflow-x:hidden;
+}
+
+/* Decorative */
+body::before{
+content:"🌿";position:fixed;font-size:120px;opacity:0.05;top:10%;left:5%;
+}
+body::after{
+content:"🍃";position:fixed;font-size:150px;opacity:0.05;bottom:10%;right:5%;
+}
+
+/* Navbar */
+.navbar{
+display:flex;justify-content:space-between;padding:20px 60px;background:rgba(0,0,0,0.3);
+}
+.logo{font-size:22px;font-weight:700;color:#bbf7d0;}
+.lang-btn{
+background:#bbf7d0;border:none;padding:8px 18px;border-radius:20px;cursor:pointer;font-weight:600;
+}
+
+/* Hero */
+.hero{text-align:center;padding:70px 20px;}
+.hero h1{font-size:40px;margin-bottom:15px;}
+.hero p{opacity:0.85;}
+
+/* Scanner */
+.container{
+max-width:900px;margin:40px auto;background:rgba(255,255,255,0.1);
+padding:40px;border-radius:20px;backdrop-filter:blur(12px);text-align:center;
+}
+.preview{margin-top:20px;}
+.preview img{width:250px;border-radius:15px;display:none;}
+
+.scan-line{
+width:250px;height:3px;background:#22c55e;margin:auto;position:relative;
+top:-130px;animation:scan 2s infinite;display:none;
+}
+@keyframes scan{
+0%{top:-130px;}50%{top:0px;}100%{top:-130px;}
+}
+
+.btn{
+background:#22c55e;color:black;padding:12px 25px;border:none;border-radius:25px;
+font-weight:600;cursor:pointer;margin-top:15px;
+}
+
+.result{
+margin-top:25px;padding:20px;background:rgba(0,0,0,0.4);
+border-radius:15px;display:none;
+}
+.result img{width:220px;border-radius:10px;margin:10px 0;}
+
+/* Library */
+.library{padding:60px 40px;}
+.library h2{text-align:center;margin-bottom:40px;}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+border-radius:15px;
+padding:20px;
+transition:0.4s;
+}
+.card img{
+width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px;
+}
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(34,197,94,0.4);
+}
+
+/* Facts */
+.facts{
+padding:60px 20px;text-align:center;background:rgba(0,0,0,0.2);
+}
+.fact-box{
+margin:15px auto;max-width:600px;background:rgba(255,255,255,0.1);
+padding:15px;border-radius:10px;
+}
+
+.footer{
+text-align:center;padding:20px;background:rgba(0,0,0,0.3);margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">🌿 AgriVision AI</div>
+<button class="lang-btn" onclick="toggleLanguage()">हिंदी</button>
+</div>
+
+<section class="hero">
+<h1 id="title">Smart Plant Disease Scanner</h1>
+<p id="subtitle">Scan your crop leaf and get instant organic treatment & precautions.</p>
+</section>
+
+<div class="container">
+<h2 id="scanTitle">Upload Leaf for AI Scanning</h2>
+<input type="file" accept="image/*" onchange="previewImage(event)">
+<div class="preview">
+<img id="imagePreview">
+<div class="scan-line" id="scanLine"></div>
+</div>
+<button class="btn" onclick="detectDisease()" id="detectBtn">Scan Now</button>
+
+<div class="result" id="resultBox">
+<h3 id="resultTitle">Detected: Tomato - Early Blight</h3>
+<p id="solution">Organic Solution: Spray neem oil (5ml/L) weekly.</p>
+<p id="precaution">Precautions: Avoid water on leaves. Maintain spacing.</p>
+</div>
+</div>
+
+<section class="library">
+<h2 id="libTitle">🌾 Common Diseases & Organic Solutions</h2>
+
+<div class="cards">
+<div class="card" id="card1"></div>
+<div class="card" id="card2"></div>
+<div class="card" id="card3"></div>
+<div class="card" id="card4"></div>
+</div>
+</section>
+
+<section class="facts">
+<h2 id="factTitle">🌱 Interesting Farming Facts</h2>
+
+<div class="fact-box" id="fact1"></div>
+<div class="fact-box" id="fact2"></div>
+<div class="fact-box" id="fact3"></div>
+
+</section>
+
+<div class="footer" id="footerText">
+© 2026 AgriVision AI | Smart Farming Future 🌾
+</div>
+
+<script>
+let currentLang="en";
+
+function loadEnglish(){
+document.getElementById("card1").innerHTML=`<h3>🍅 Tomato - Early Blight</h3><p>Cause: Fungal infection</p><p>Solution: Neem oil spray</p>`;
+document.getElementById("card2").innerHTML=`<h3>🌾 Rice - Leaf Blast</h3><p>Cause: Humidity fungus</p><p>Solution: Organic fungicide</p>`;
+document.getElementById("card3").innerHTML=`<h3>🥔 Potato - Late Blight</h3><p>Cause: Wet weather</p><p>Solution: Garlic spray</p>`;
+document.getElementById("card4").innerHTML=`<h3>🌽 Maize - Rust</h3><p>Cause: Air spores</p><p>Solution: Neem spray</p>`;
+
+document.getElementById("fact1").innerText="🌍 Over 30% crop loss due to diseases.";
+document.getElementById("fact2").innerText="🌿 Neem oil is powerful natural pesticide.";
+document.getElementById("fact3").innerText="💧 Proper irrigation reduces disease risk.";
+}
+
+function loadHindi(){
+document.getElementById("card1").innerHTML=`<h3>🍅 टमाटर - अर्ली ब्लाइट</h3><p>कारण: फंगल संक्रमण</p><p>समाधान: नीम तेल स्प्रे</p>`;
+document.getElementById("card2").innerHTML=`<h3>🌾 चावल - लीफ ब्लास्ट</h3><p>कारण: नमी वाला फंगस</p><p>समाधान: जैविक फंगीसाइड</p>`;
+document.getElementById("card3").innerHTML=`<h3>🥔 आलू - लेट ब्लाइट</h3><p>कारण: गीला मौसम</p><p>समाधान: लहसुन स्प्रे</p>`;
+document.getElementById("card4").innerHTML=`<h3>🌽 मक्का - रस्ट</h3><p>कारण: हवा से फैलता</p><p>समाधान: नीम स्प्रे</p>`;
+
+document.getElementById("fact1").innerText="🌍 30% फसल नुकसान रोगों से होता है।";
+document.getElementById("fact2").innerText="🌿 नीम तेल शक्तिशाली प्राकृतिक कीटनाशक है।";
+document.getElementById("fact3").innerText="💧 सही सिंचाई से रोग कम होते हैं।";
+}
+
+function toggleLanguage(){
+if(currentLang==="en"){
+document.getElementById("title").innerText="स्मार्ट पौध रोग स्कैनर";
+document.getElementById("subtitle").innerText="पत्ती स्कैन करें और जैविक उपचार प्राप्त करें।";
+document.getElementById("scanTitle").innerText="पत्ती अपलोड करें";
+document.getElementById("detectBtn").innerText="स्कैन करें";
+document.getElementById("libTitle").innerText="🌾 सामान्य रोग और समाधान";
+document.getElementById("factTitle").innerText="🌱 रोचक तथ्य";
+document.getElementById("footerText").innerText="© 2026 एग्रीविजन एआई";
+
+loadHindi();
+document.querySelector(".lang-btn").innerText="English";
+currentLang="hi";
+
+}else{
+document.getElementById("title").innerText="Smart Plant Disease Scanner";
+document.getElementById("subtitle").innerText="Scan your crop leaf and get instant organic treatment.";
+document.getElementById("scanTitle").innerText="Upload Leaf";
+document.getElementById("detectBtn").innerText="Scan Now";
+document.getElementById("libTitle").innerText="🌾 Common Diseases & Solutions";
+document.getElementById("factTitle").innerText="🌱 Interesting Facts";
+document.getElementById("footerText").innerText="© 2026 AgriVision AI";
+
+loadEnglish();
+document.querySelector(".lang-btn").innerText="हिंदी";
+currentLang="en";
+}
+}
+
+function previewImage(event){
+let reader=new FileReader();
+reader.onload=function(){
+let img=document.getElementById("imagePreview");
+img.src=reader.result;
+img.style.display="block";
+}
+reader.readAsDataURL(event.target.files[0]);
+}
+
+function detectDisease(){
+document.getElementById("scanLine").style.display="block";
+setTimeout(()=>{
+document.getElementById("scanLine").style.display="none";
+document.getElementById("resultBox").style.display="block";
+},2000);
+}
+
+// Load default
+loadEnglish();
+</script>
+
+</body>
+</html>
